@@ -65,7 +65,7 @@ ASP.NET Core MVC ile geliştirilmiş, sigorta sektörüne yönelik kapsamlı bir
 
 ### Giris Sayfasi
 
-![Login](HRProject/HRProject/screenshots/login.png)
+![Login](HRProject/HRProject/screenshots/login-page.png)
 
 ### Admin Dashboard
 
@@ -73,7 +73,7 @@ ASP.NET Core MVC ile geliştirilmiş, sigorta sektörüne yönelik kapsamlı bir
 
 ### Calisan Bordro
 
-![Employee Panel](HRProject/HRProject/screenshots/employee-panel.png)
+![Employee Panel](HRProject/HRProject/screenshots/employee-payroll.png)
 
 ---
 
