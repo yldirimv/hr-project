@@ -7,6 +7,7 @@ ASP.NET Core MVC ile geliştirilmiş, sigorta sektörüne yönelik kapsamlı bir
 ## Özellikler
 
 ### Admin Paneli
+
 - Personel yönetimi (ekleme, düzenleme, pasife alma)
 - Departman ve pozisyon yönetimi
 - İzin talebi onay/red sistemi
@@ -18,6 +19,7 @@ ASP.NET Core MVC ile geliştirilmiş, sigorta sektörüne yönelik kapsamlı bir
 - PDF ve Excel rapor çıktısı (Personel, Bordro, İzin)
 
 ### Çalışan Paneli
+
 - Kişisel bilgiler ve istatistik özeti
 - İzin talebi oluşturma ve takip etme
 - Mesai kayıtlarını görüntüleme
@@ -44,6 +46,7 @@ ASP.NET Core MVC ile geliştirilmiş, sigorta sektörüne yönelik kapsamlı bir
 ## Kurulum
 
 ### Gereksinimler
+
 - Visual Studio 2026 (Insiders) veya Visual Studio 2022 Preview
 - .NET 9.0 SDK
 - SQL Server veya SQL Server Express
@@ -61,23 +64,28 @@ ASP.NET Core MVC ile geliştirilmiş, sigorta sektörüne yönelik kapsamlı bir
 ## Ekran Goruntuleri
 
 ### Giris Sayfasi
-![Login](screenshots/login-page.png)
+
+![Login](HRProject/HRProject/screenshots/login.png)
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+
+![Admin Dashboard](HRProject/HRProject/screenshots/admin-dashboard.png)
 
 ### Calisan Bordro
-![Employee Payroll](screenshots/employee-payroll.png)
+
+![Employee Panel](HRProject/HRProject/screenshots/employee-panel.png)
 
 ---
 
 ## Varsayılan Giris Bilgileri
 
 ### Admin
+
 - E-posta: admin@hrproject.com
 - Sifre: Admin123!
 
 ### Calisan
+
 - Yeni calisan eklendiginde admin tarafindan belirlenen e-posta ve sifre kullanilir
 - Sifre kurallari: En az 6 karakter, buyuk/kucuk harf ve ozel karakter icermeli. Ornek: Ahmet123!
 
@@ -88,14 +96,13 @@ ASP.NET Core MVC ile geliştirilmiş, sigorta sektörüne yönelik kapsamlı bir
 HRProject.slnx
 HRProject/
 Areas/
-Admin/              - Admin paneli (Controllers + Views)
-Employee/           - Calisan paneli (Controllers + Views)
-Identity/           - Kimlik dogrulama sayfalari
-ViewModels/           - ViewModel siniflari
-wwwroot/              - Statik dosyalar (CSS, JS, resimler)
+Admin/ - Admin paneli (Controllers + Views)
+Employee/ - Calisan paneli (Controllers + Views)
+Identity/ - Kimlik dogrulama sayfalari
+ViewModels/ - ViewModel siniflari
+wwwroot/ - Statik dosyalar (CSS, JS, resimler)
 HRProject.Data/
-Repository/           - Repository, UnitOfWork, ApplicationDbContext
-Migrations/           - Veritabani migration dosyalari
+Repository/ - Repository, UnitOfWork, ApplicationDbContext
+Migrations/ - Veritabani migration dosyalari
 HRProject.Model/
-Entities/             - Veritabani entity siniflari
-
+Entities/ - Veritabani entity siniflari
