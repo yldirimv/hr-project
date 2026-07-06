@@ -1,0 +1,94 @@
+﻿@model IEnumerable<HRProject.Model.Entities.AttendanceRecord>
+
+@{
+    ViewData["Title"] = "Devam Kayıtları";
+}
+
+<div style="background:#fff;border-radius:12px;padding:20px;border:0.5px solid #e8e6f0;">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">Devam Kayıtları</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Çalışanların günlük devam kayıtlarını buradan yönetebilirsiniz.</div>
+        </div>
+        <a href="/Admin/AttendanceRecord/Create"
+           style="display:flex;align-items:center;gap:6px;padding:9px 16px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+            <i class="ti ti-plus"></i> Yeni Kayıt
+        </a>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr style="border-bottom:0.5px solid #e8e6f0;">
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Çalışan</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Tarih</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Giriş</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Çıkış</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Toplam</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Durum</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:right;text-transform:uppercase;letter-spacing:0.5px;">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" style="padding:40px;text-align:center;color:#ccc;font-size:13px;">Henüz devam kaydı eklenmedi</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var record in Model.OrderByDescending(x => x.Date))
+                {
+                    var totalHours = (record.CheckIn.HasValue && record.CheckOut.HasValue)
+                        ? (record.CheckOut.Value - record.CheckIn.Value).TotalHours.ToString("F1") + " saat"
+                        : "-";
+
+                    <tr style="border-bottom:0.5px solid #f5f4fc;" onmouseover="this.style.background='#faf9fe'" onmouseout="this.style.background=''">
+                        <td style="padding:12px;">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#534AB7,#7F77DD);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;">
+                                    @record.Employee?.FullName.Substring(0, 1).ToUpper()
+                                </div>
+                                <span style="font-size:13px;font-weight:500;color:#1a1040;">@record.Employee?.FullName</span>
+                            </div>
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@record.Date.ToString("dd.MM.yyyy")</td>
+                        <td style="padding:12px;font-size:13px;color:#888;">
+                            @(record.CheckIn.HasValue ? record.CheckIn.Value.ToString(@"hh\:mm") : "-")
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">
+                            @(record.CheckOut.HasValue ? record.CheckOut.Value.ToString(@"hh\:mm") : "-")
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@totalHours</td>
+                        <td style="padding:12px;">
+                            @if (record.Status == "Normal Mesai")
+                                {
+                                    <span style="font-size:11px;padding:3px 10px;background:#E8F5E9;color:#2E7D32;border-radius:20px;font-weight:500;">Normal Mesai</span>
+                                }
+                                else if (record.Status == "Fazla Mesai")
+                                {
+                                    <span style="font-size:11px;padding:3px 10px;background:#EEEDFE;color:#534AB7;border-radius:20px;font-weight:500;">Fazla Mesai</span>
+                                }
+                                else if (record.Status == "İzin")
+                                {
+                                    <span style="font-size:11px;padding:3px 10px;background:#FFF3E0;color:#E65100;border-radius:20px;font-weight:500;">İzin</span>
+                                }
+                                else
+                                {
+                                    <span style="font-size:11px;padding:3px 10px;background:#FFEBEE;color:#C62828;border-radius:20px;font-weight:500;">Devamsız</span>
+                                }
+                        </td>
+                        <td style="padding:12px;text-align:right;">
+                            <a href="/Admin/AttendanceRecord/Delete/@record.Id"
+                               onclick="showConfirm('Bu kaydı silmek istediğinize emin misiniz?', '/Admin/AttendanceRecord/Delete/@record.Id'); return false;"
+                               style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#FFEBEE;color:#C62828;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;">
+                                <i class="ti ti-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — HRProject</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@latest/tabler-icons.min.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f0eef8; }
+        ::-webkit-scrollbar-thumb { background: #d4d0f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b0aade; }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #ece9f5; display: flex; min-height: 100vh; }
+
+        .sidebar { width: 230px; background: #fff; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; border-right: 0.5px solid #e8e6f0; }
+        .sidebar-brand { padding: 20px 18px; border-bottom: 0.5px solid #f0eef8; display: flex; align-items: center; gap: 10px; }
+        .sidebar-brand-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg,#534AB7,#7F77DD); display: flex; align-items: center; justify-content: center; }
+        .sidebar-brand-icon i { font-size: 20px; color: #fff; }
+        .sidebar-brand-text { font-size: 15px; font-weight: 700; color: #1a1040; }
+        .sidebar-brand-sub { font-size: 11px; color: #aaa; }
+        .sidebar-nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
+        .nav-section { padding: 14px 8px 5px; font-size: 10px; font-weight: 600; color: #bbb; letter-spacing: 0.8px; text-transform: uppercase; }
+        .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; font-size: 13px; color: #555; cursor: pointer; text-decoration: none; border-radius: 8px; transition: all 0.15s; margin-bottom: 2px; }
+        .nav-item:hover { color: #534AB7; background: #f0eef8; text-decoration: none; }
+        .nav-item.active { color: #534AB7; background: #EEEDFE; font-weight: 500; }
+        .nav-item i { font-size: 17px; flex-shrink: 0; color: #888; }
+        .nav-item.active i { color: #534AB7; }
+        .nav-item:hover i { color: #534AB7; }
+        .sidebar-footer { padding: 14px; border-top: 0.5px solid #f0eef8; }
+        .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-radius: 8px; background: #f8f7fc; }
+        .sidebar-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#534AB7,#7F77DD); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; }
+        .sidebar-user-name { font-size: 12px; font-weight: 500; color: #1a1040; }
+        .sidebar-user-role { font-size: 10px; color: #aaa; }
+
+        .main { flex: 1; margin-left: 230px; display: flex; flex-direction: column; min-height: 100vh; }
+        .topbar { height: 56px; background: #fff; border-bottom: 0.5px solid #e8e6f0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 99; }
+        .topbar-left { display: flex; flex-direction: column; }
+        .topbar-title { font-size: 16px; font-weight: 700; color: #1a1040; }
+        .topbar-sub { font-size: 11px; color: #aaa; }
+        .topbar-right { display: flex; align-items: center; gap: 8px; }
+        .topbar-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 0.5px solid #e8e6f0; background: #fff; text-decoration: none; color: #666; }
+        .topbar-icon:hover { background: #f8f7fc; }
+        .topbar-icon i { font-size: 16px; }
+        .content { flex: 1; padding: 24px; background: #ece9f5; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-icon"><i class="ti ti-user"></i></div>
+        <div>
+            <div class="sidebar-brand-text">HRProject</div>
+            <div class="sidebar-brand-sub">Çalışan Paneli</div>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+           href="/Employee/Home/Index">
+            <i class="ti ti-layout-dashboard"></i> Anasayfa
+        </a>
+
+        <div class="nav-section">İzin</div>
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "LeaveRequest" ? "active" : "")"
+           href="/Employee/LeaveRequest/Index">
+            <i class="ti ti-calendar-off"></i> İzin Taleplerim
+        </a>
+
+        <div class="nav-section">Bilgilerim</div>
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Payroll" ? "active" : "")"
+           href="/Employee/Payroll/Index">
+            <i class="ti ti-report-money"></i> Bordro
+        </a>
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AttendanceRecord" ? "active" : "")"
+           href="/Employee/AttendanceRecord/Index">
+            <i class="ti ti-clock"></i> Mesai Kayıtlarım
+        </a>
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Training" ? "active" : "")"
+           href="/Employee/Training/Index">
+            <i class="ti ti-school"></i> Eğitimlerim
+        </a>
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "PerformanceReview" ? "active" : "")"
+           href="/Employee/PerformanceReview/Index">
+            <i class="ti ti-star"></i> Performansım
+        </a>
+
+        <div class="nav-section">Genel</div>
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Announcement" ? "active" : "")"
+           href="/Employee/Announcement/Index">
+            <i class="ti ti-speakerphone"></i> Duyurular
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar">
+                @User.Identity?.Name?.Substring(0, 1).ToUpper()
+            </div>
+            <div>
+                <div class="sidebar-user-name">@User.Identity?.Name</div>
+                <div class="sidebar-user-role">Çalışan</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-left">
+            <span class="topbar-title">@ViewData["Title"]</span>
+            <span class="topbar-sub">Hoş geldiniz 👋</span>
+        </div>
+        <div class="topbar-right">
+            <a class="topbar-icon" href="#"><i class="ti ti-bell"></i></a>
+            <a class="topbar-icon" href="/Identity/Account/Logout?returnUrl=/Identity/Account/Login"
+   onclick="document.getElementById('logoutForm').submit(); return false;">
+    <i class="ti ti-logout"></i>
+</a>
+
+<form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/Identity/Account/Login" method="post" style="display:none;"></form>
+        </div>
+    </div>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+<!-- Onay Modal -->
+<div id="confirmModal" style="display:none;position:fixed;inset:0;background:rgba(26,16,64,0.5);z-index:9999;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:32px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(26,16,64,0.3);">
+        <div style="width:48px;height:48px;border-radius:12px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+            <i class="ti ti-alert-triangle" style="font-size:24px;color:#534AB7;"></i>
+        </div>
+        <div style="font-size:16px;font-weight:700;color:#1a1040;margin-bottom:8px;">Emin misiniz?</div>
+        <div id="confirmMessage" style="font-size:13px;color:#888;margin-bottom:24px;"></div>
+        <div style="display:flex;gap:10px;">
+            <button id="confirmYes"
+                style="flex:1;padding:10px;border-radius:8px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
+                Evet, devam et
+            </button>
+            <button onclick="closeModal()"
+                style="flex:1;padding:10px;border-radius:8px;background:#f5f4fc;color:#555;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
+                İptal
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    var confirmUrl = '';
+
+    function showConfirm(message, url) {
+        confirmUrl = url;
+        document.getElementById('confirmMessage').innerText = message;
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('confirmModal').style.display = 'none';
+        confirmUrl = '';
+    }
+
+    document.getElementById('confirmYes').addEventListener('click', function() {
+        if (confirmUrl) window.location.href = confirmUrl;
+    });
+
+    // Modal dışına tıklayınca kapat
+    document.getElementById('confirmModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+</script>
+</body>
+</html>

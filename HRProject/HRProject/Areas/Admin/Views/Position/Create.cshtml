@@ -1,0 +1,56 @@
+﻿@model HRProject.Model.Entities.Position
+
+@{
+    ViewData["Title"] = "Yeni Pozisyon";
+}
+
+<div style="max-width:600px;">
+    <div style="background:#fff;border-radius:12px;padding:24px;border:0.5px solid #e8e6f0;">
+
+        <div style="margin-bottom:24px;">
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">Yeni Pozisyon Ekle</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Yeni bir pozisyon oluşturmak için formu doldurun.</div>
+        </div>
+
+        <form method="post" action="/Admin/Position/Create">
+
+            <div style="margin-bottom:18px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Pozisyon Adı</label>
+                <input asp-for="PositionName" placeholder="örn: Yazılım Geliştirici"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                <span asp-validation-for="PositionName" style="font-size:12px;color:#C62828;"></span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Min Maaş (₺)</label>
+                    <input asp-for="MinSalary" type="number" placeholder="örn: 20000"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                    <span asp-validation-for="MinSalary" style="font-size:12px;color:#C62828;"></span>
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Max Maaş (₺)</label>
+                    <input asp-for="MaxSalary" type="number" placeholder="örn: 40000"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                    <span asp-validation-for="MaxSalary" style="font-size:12px;color:#C62828;"></span>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:10px;">
+                <button type="submit"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
+                    <i class="ti ti-check"></i> Kaydet
+                </button>
+                <a asp-area="Admin" asp-controller="Position" asp-action="Index"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:#f5f4fc;color:#555;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+                    <i class="ti ti-arrow-left"></i> Geri
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,158 @@
+﻿@model HRProject.ViewModels.EmployeeViewModel
+
+@{
+    ViewData["Title"] = Model.Employee.Id == 0 ? "Yeni Çalışan" : "Çalışan Düzenle";
+    bool isNew = Model.Employee.Id == 0;
+}
+
+<div style="max-width:800px;">
+    <div style="background:#fff;border-radius:12px;padding:24px;border:0.5px solid #e8e6f0;">
+
+        <div style="margin-bottom:24px;">
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">@ViewData["Title"]</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">
+                @(isNew ? "Yeni bir çalışan eklemek için formu doldurun." : "Çalışan bilgilerini güncelleyin.")
+            </div>
+        </div>
+
+        <form asp-area="Admin" asp-controller="Employee" asp-action="Upsert" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="Employee.Id" value="@Model.Employee.Id" />
+            <input type="hidden" name="Employee.Photo" value="@Model.Employee.Photo" />
+            <input type="hidden" name="Employee.UserId" value="@Model.Employee.UserId" />
+            <input type="hidden" name="Employee.IsActive" value="true" />
+
+            <!-- Kişisel Bilgiler -->
+            <div style="font-size:12px;font-weight:600;color:#534AB7;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px;padding-bottom:8px;border-bottom:0.5px solid #e8e6f0;">
+                Kişisel Bilgiler
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Ad Soyad</label>
+                    <input name="Employee.FullName" value="@Model.Employee.FullName" placeholder="örn: Ahmet Yılmaz"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">TC Kimlik No</label>
+                    <input name="Employee.TCNo" value="@Model.Employee.TCNo" placeholder="örn: 12345678901"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Telefon</label>
+                    <input name="Employee.Phone" value="@Model.Employee.Phone" placeholder="örn: 0532 000 00 00"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Doğum Tarihi</label>
+                    <input name="Employee.BirthDate" type="date" 
+    value="@(Model.Employee.BirthDate == DateTime.MinValue ? DateTime.Now.ToString("yyyy-MM-dd") : Model.Employee.BirthDate.ToString("yyyy-MM-dd"))"
+    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Adres</label>
+                <textarea name="Employee.Address" placeholder="örn: Kadıköy, İstanbul" rows="2"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;resize:none;font-family:'Plus Jakarta Sans',sans-serif;">@Model.Employee.Address</textarea>
+            </div>
+
+            <!-- İş Bilgileri -->
+            <div style="font-size:12px;font-weight:600;color:#534AB7;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px;padding-bottom:8px;border-bottom:0.5px solid #e8e6f0;">
+                İş Bilgileri
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Departman</label>
+                    <select name="Employee.DepartmentId"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;background:#fff;">
+                        <option value="">-- Departman Seçin --</option>
+                        @foreach (var item in Model.DepartmentList)
+                        {
+                            <option value="@item.Value" @(item.Value == Model.Employee.DepartmentId.ToString() ? "selected" : "")>@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Pozisyon</label>
+                    <select name="Employee.PositionId"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;background:#fff;">
+                        <option value="">-- Pozisyon Seçin --</option>
+                        @foreach (var item in Model.PositionList)
+                        {
+                            <option value="@item.Value" @(item.Value == Model.Employee.PositionId.ToString() ? "selected" : "")>@item.Text</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">İşe Başlama Tarihi</label>
+                    <input name="Employee.HireDate" type="date"
+    value="@(Model.Employee.HireDate == DateTime.MinValue ? DateTime.Now.ToString("yyyy-MM-dd") : Model.Employee.HireDate.ToString("yyyy-MM-dd"))"
+    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Maaş (₺)</label>
+                    <input name="Employee.BaseSalary" type="number" value="@Model.Employee.BaseSalary" placeholder="örn: 25000"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+            </div>
+
+            <!-- Fotoğraf -->
+            <div style="font-size:12px;font-weight:600;color:#534AB7;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px;padding-bottom:8px;border-bottom:0.5px solid #e8e6f0;">
+                Fotoğraf
+            </div>
+
+            <div style="margin-bottom:20px;">
+                @if (Model.Employee.Photo != null)
+                {
+                    <img src="@Model.Employee.Photo" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:10px;display:block;" />
+                }
+                <input type="file" name="file" accept="image/*" style="font-size:13px;color:#555;" />
+                <div style="font-size:11px;color:#aaa;margin-top:4px;">JPG, PNG desteklenir. Max 2MB.</div>
+            </div>
+
+            @if (isNew)
+            {
+                <div style="font-size:12px;font-weight:600;color:#534AB7;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px;padding-bottom:8px;border-bottom:0.5px solid #e8e6f0;">
+                    Giriş Bilgileri
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+                    <div>
+                        <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">E-posta</label>
+                        <input name="Email" type="email" placeholder="örn: ahmet@hrproject.com"
+                            style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                    </div>
+                    <div>
+    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Şifre</label>
+    <input name="Password" type="password" placeholder="Min 6 karakter"
+        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+    <div style="font-size:11px;color:#aaa;margin-top:4px;">En az 6 karakter, büyük/küçük harf ve özel karakter (!, *,# gibi) içermeli. Örn: Ahmet123!</div>
+</div>
+                </div>
+            }
+
+            <div style="display:flex;gap:10px;">
+                <button type="submit"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
+                    <i class="ti ti-check"></i> @(isNew ? "Kaydet" : "Güncelle")
+                </button>
+                <a href="/Admin/Employee/Index"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:#f5f4fc;color:#555;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+                    <i class="ti ti-arrow-left"></i> Geri
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,102 @@
+﻿@model IEnumerable<HRProject.Model.Entities.LeaveRequest>
+
+@{
+    ViewData["Title"] = "İzin Talepleri";
+}
+
+<div style="background:#fff;border-radius:12px;padding:20px;border:0.5px solid #e8e6f0;">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">İzin Talepleri</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Çalışanların izin taleplerini buradan yönetebilirsiniz.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+            <span style="font-size:12px;padding:6px 14px;background:#FFF3E0;color:#E65100;border-radius:20px;font-weight:500;">
+                Bekleyen: @Model.Count(x => x.Status == "Beklemede")
+            </span>
+        </div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr style="border-bottom:0.5px solid #e8e6f0;">
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Çalışan</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">İzin Türü</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Başlangıç</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Bitiş</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Talep Tarihi</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Durum</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:right;text-transform:uppercase;letter-spacing:0.5px;">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" style="padding:40px;text-align:center;color:#ccc;font-size:13px;">Henüz izin talebi yok</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var leave in Model.OrderByDescending(x => x.RequestDate))
+                {
+                    <tr style="border-bottom:0.5px solid #f5f4fc;" onmouseover="this.style.background='#faf9fe'" onmouseout="this.style.background=''">
+                        <td style="padding:12px;">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#534AB7,#7F77DD);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;">
+                                    @leave.Employee?.FullName.Substring(0, 1).ToUpper()
+                                </div>
+                                <div>
+                                    <div style="font-size:13px;font-weight:500;color:#1a1040;">@leave.Employee?.FullName</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding:12px;">
+                            <span style="font-size:12px;padding:3px 10px;background:#EEEDFE;color:#534AB7;border-radius:20px;font-weight:500;">
+                                @leave.LeaveType
+                            </span>
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@leave.StartDate.ToString("dd.MM.yyyy")</td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@leave.EndDate.ToString("dd.MM.yyyy")</td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@leave.RequestDate.ToString("dd.MM.yyyy")</td>
+                        <td style="padding:12px;">
+                            @if (leave.Status == "Beklemede")
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#FFF3E0;color:#E65100;border-radius:20px;font-weight:500;">Beklemede</span>
+                            }
+                            else if (leave.Status == "Onaylandı")
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#E8F5E9;color:#2E7D32;border-radius:20px;font-weight:500;">Onaylandı</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#FFEBEE;color:#C62828;border-radius:20px;font-weight:500;">Reddedildi</span>
+                            }
+                        </td>
+                        <td style="padding:12px;text-align:right;display:flex;gap:6px;justify-content:flex-end;">
+                            @if (leave.Status == "Beklemede")
+                            {
+                                <a href="/Admin/LeaveRequest/Approve/@leave.Id"
+                                   onclick="showConfirm('Bu talebi onaylamak istediğinize emin misiniz?', '/Admin/LeaveRequest/Approve/@leave.Id'); return false;"
+                                   style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#E8F5E9;color:#2E7D32;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;">
+                                    <i class="ti ti-check"></i> Onayla
+                                </a>
+                                <a href="/Admin/LeaveRequest/Reject/@leave.Id"
+                                   onclick="showConfirm('Bu talebi reddetmek istediğinize emin misiniz?', '/Admin/LeaveRequest/Reject/@leave.Id'); return false;"
+                                   style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#FFEBEE;color:#C62828;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;">
+                                    <i class="ti ti-x"></i> Reddet
+                                </a>
+                            }
+                            <a href="/Admin/LeaveRequest/Delete/@leave.Id"
+                               onclick="showConfirm('Bu talebi silmek istediğinize emin misiniz?', '/Admin/LeaveRequest/Delete/@leave.Id'); return false;"
+                               style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#f5f4fc;color:#888;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;">
+                                <i class="ti ti-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

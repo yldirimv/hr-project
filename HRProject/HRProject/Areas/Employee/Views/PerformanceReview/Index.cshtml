@@ -1,0 +1,48 @@
+﻿@model IEnumerable<HRProject.Model.Entities.PerformanceReview>
+
+@{
+    Layout = "/Views/Shared/_EmployeeLayout.cshtml";
+    ViewData["Title"] = "Performansım";
+}
+
+<div style="margin-bottom:20px;">
+    <div style="font-size:16px;font-weight:700;color:#1a1040;">Performansım</div>
+    <div style="font-size:12px;color:#aaa;margin-top:2px;">Performans değerlendirme geçmişiniz.</div>
+</div>
+
+@if (!Model.Any())
+{
+    <div style="background:#fff;border-radius:12px;padding:40px;text-align:center;border:0.5px solid #e8e6f0;">
+        <i class="ti ti-star" style="font-size:48px;color:#ddd;display:block;margin-bottom:12px;"></i>
+        <div style="font-size:14px;color:#ccc;">Henüz performans değerlendirmesi bulunmuyor.</div>
+    </div>
+}
+else
+{
+    <div style="display:flex;flex-direction:column;gap:14px;">
+        @foreach (var review in Model)
+        {
+            <div style="background:#fff;border-radius:12px;padding:20px;border:0.5px solid #e8e6f0;">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+                    <div>
+                        <div style="font-size:13px;font-weight:600;color:#1a1040;">@review.ReviewDate.ToString("dd.MM.yyyy")</div>
+                        <div style="font-size:12px;color:#aaa;">Değerlendiren: @(review.ReviewedBy ?? "-")</div>
+                    </div>
+                    <div style="display:flex;gap:2px;">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="ti ti-star@(i <= review.Score ? "-filled" : "")"
+                               style="font-size:20px;color:@(i <= review.Score ? "#F59E0B" : "#ddd");"></i>
+                        }
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(review.Comments))
+                {
+                    <div style="font-size:13px;color:#555;background:#f8f7fc;border-radius:8px;padding:12px;">
+                        @review.Comments
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}

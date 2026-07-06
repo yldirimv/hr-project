@@ -1,0 +1,49 @@
+﻿@model HRProject.Model.Entities.Department
+
+@{
+    ViewData["Title"] = "Yeni Departman";
+}
+
+<div style="max-width:600px;">
+    <div style="background:#fff;border-radius:12px;padding:24px;border:0.5px solid #e8e6f0;">
+
+        <div style="margin-bottom:24px;">
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">Yeni Departman Ekle</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Yeni bir departman oluşturmak için formu doldurun.</div>
+        </div>
+
+        <form method="post" action="/Admin/Department/Create">
+
+            <div style="margin-bottom:18px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Departman Adı</label>
+                <input asp-for="DepartmentName" placeholder="örn: Yazılım Geliştirme"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                <span asp-validation-for="DepartmentName" style="font-size:12px;color:#C62828;"></span>
+            </div>
+
+            <div style="margin-bottom:24px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Açıklama <span style="color:#aaa;font-weight:400;">(opsiyonel)</span></label>
+                <textarea asp-for="Explanation" placeholder="Departman hakkında kısa bir açıklama..."
+                    rows="3"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;resize:none;font-family:'Plus Jakarta Sans',sans-serif;"></textarea>
+                <span asp-validation-for="Explanation" style="font-size:12px;color:#C62828;"></span>
+            </div>
+
+            <div style="display:flex;gap:10px;">
+                <button type="submit"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
+                    <i class="ti ti-check"></i> Kaydet
+                </button>
+                <a asp-area="Admin" asp-controller="Department" asp-action="Index"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:#f5f4fc;color:#555;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+                    <i class="ti ti-arrow-left"></i> Geri
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

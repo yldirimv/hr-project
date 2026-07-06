@@ -1,0 +1,112 @@
+﻿@model HRProject.ViewModels.PerformanceReviewViewModel
+
+@{
+    ViewData["Title"] = "Yeni Performans Değerlendirmesi";
+}
+
+<div style="max-width:600px;">
+    <div style="background:#fff;border-radius:12px;padding:24px;border:0.5px solid #e8e6f0;">
+
+        <div style="margin-bottom:24px;">
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">Yeni Performans Değerlendirmesi</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Çalışan için performans değerlendirmesi oluşturun.</div>
+        </div>
+
+        <form method="post" action="/Admin/PerformanceReview/Create">
+
+            <div style="margin-bottom:18px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Çalışan</label>
+                <select name="PerformanceReview.EmployeeId"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;background:#fff;">
+                    <option value="">-- Çalışan Seçin --</option>
+                    @foreach (var item in Model.EmployeeList)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Değerlendirme Tarihi</label>
+                    <input name="PerformanceReview.ReviewDate" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Değerlendiren</label>
+                    <input name="PerformanceReview.ReviewedBy" placeholder="örn: Ahmet Yılmaz"
+                        style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+                </div>
+            </div>
+
+            <div style="margin-bottom:18px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:10px;">Puan (1-5)</label>
+                <div style="display:flex;gap:8px;" id="starContainer">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <i class="ti ti-star" data-value="@i"
+                           style="font-size:32px;color:#ddd;cursor:pointer;transition:color 0.15s;"
+                           onclick="setScore(@i)"
+                           onmouseover="hoverScore(@i)"
+                           onmouseout="resetHover()"></i>
+                    }
+                </div>
+                <input type="hidden" name="PerformanceReview.Score" id="scoreInput" value="0" />
+                <div id="scoreText" style="font-size:12px;color:#aaa;margin-top:6px;">Puan seçin</div>
+            </div>
+
+            <div style="margin-bottom:24px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Yorum <span style="color:#aaa;font-weight:400;">(opsiyonel)</span></label>
+                <textarea name="PerformanceReview.Comments" placeholder="Değerlendirme yorumunuzu yazın..." rows="4"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;resize:none;font-family:'Plus Jakarta Sans',sans-serif;"></textarea>
+            </div>
+
+            <div style="display:flex;gap:10px;">
+                <button type="submit"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
+                    <i class="ti ti-check"></i> Kaydet
+                </button>
+                <a href="/Admin/PerformanceReview/Index"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:#f5f4fc;color:#555;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+                    <i class="ti ti-arrow-left"></i> Geri
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var selectedScore = 0;
+        var scoreTexts = ['', 'Çok Kötü', 'Kötü', 'Orta', 'İyi', 'Çok İyi'];
+
+        function setScore(value) {
+            selectedScore = value;
+            document.getElementById('scoreInput').value = value;
+            document.getElementById('scoreText').innerText = scoreTexts[value];
+            updateStars(value, true);
+        }
+
+        function hoverScore(value) {
+            updateStars(value, false);
+        }
+
+        function resetHover() {
+            updateStars(selectedScore, true);
+        }
+
+        function updateStars(value, selected) {
+            var stars = document.querySelectorAll('#starContainer i');
+            stars.forEach(function(star, index) {
+                if (index < value) {
+                    star.style.color = '#F59E0B';
+                    star.className = 'ti ti-star-filled';
+                } else {
+                    star.style.color = '#ddd';
+                    star.className = 'ti ti-star';
+                }
+            });
+        }
+    </script>
+}

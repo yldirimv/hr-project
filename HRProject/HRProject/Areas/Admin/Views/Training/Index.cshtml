@@ -1,0 +1,102 @@
+﻿@model IEnumerable<HRProject.Model.Entities.Training>
+
+@{
+    ViewData["Title"] = "Eğitimler";
+}
+
+<div style="background:#fff;border-radius:12px;padding:20px;border:0.5px solid #e8e6f0;">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">Eğitimler</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Çalışanlara atanan eğitimleri buradan yönetebilirsiniz.</div>
+        </div>
+        <a href="/Admin/Training/Create"
+           style="display:flex;align-items:center;gap:6px;padding:9px 16px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+            <i class="ti ti-plus"></i> Yeni Eğitim
+        </a>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr style="border-bottom:0.5px solid #e8e6f0;">
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Çalışan</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Eğitim</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Başlangıç</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Bitiş</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Durum</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Sertifika</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:right;text-transform:uppercase;letter-spacing:0.5px;">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" style="padding:40px;text-align:center;color:#ccc;font-size:13px;">Henüz eğitim eklenmedi</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var training in Model)
+                {
+                    <tr style="border-bottom:0.5px solid #f5f4fc;" onmouseover="this.style.background='#faf9fe'" onmouseout="this.style.background=''">
+                        <td style="padding:12px;">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#534AB7,#7F77DD);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;">
+                                    @training.Employee?.FullName.Substring(0, 1).ToUpper()
+                                </div>
+                                <span style="font-size:13px;font-weight:500;color:#1a1040;">@training.Employee?.FullName</span>
+                            </div>
+                        </td>
+                        <td style="padding:12px;">
+                            @if (!string.IsNullOrEmpty(training.TrainingUrl))
+                            {
+                                <a href="@training.TrainingUrl" target="_blank"
+                                   style="font-size:13px;color:#534AB7;text-decoration:none;font-weight:500;">
+                                    <i class="ti ti-external-link"></i> @training.TrainingName
+                                </a>
+                            }
+                            else
+                            {
+                                <span style="font-size:13px;color:#1a1040;">@training.TrainingName</span>
+                            }
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@training.StartDate.ToString("dd.MM.yyyy")</td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@(training.EndDate?.ToString("dd.MM.yyyy") ?? "-")</td>
+                        <td style="padding:12px;">
+                            @if (training.IsCompleted)
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#E8F5E9;color:#2E7D32;border-radius:20px;font-weight:500;">Tamamlandı</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#FFF3E0;color:#E65100;border-radius:20px;font-weight:500;">Devam Ediyor</span>
+                            }
+                        </td>
+                        <td style="padding:12px;">
+                            @if (!string.IsNullOrEmpty(training.Certificate))
+                            {
+                                <a href="@training.Certificate" target="_blank"
+                                   style="font-size:12px;color:#534AB7;text-decoration:none;">
+                                    <i class="ti ti-file-certificate"></i> Görüntüle
+                                </a>
+                            }
+                            else
+                            {
+                                <span style="font-size:12px;color:#ccc;">Yüklenmedi</span>
+                            }
+                        </td>
+                        <td style="padding:12px;text-align:right;">
+                            <a href="/Admin/Training/Delete/@training.Id"
+                               onclick="showConfirm('Bu eğitimi silmek istediğinize emin misiniz?', '/Admin/Training/Delete/@training.Id'); return false;"
+                               style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#FFEBEE;color:#C62828;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;">
+                                <i class="ti ti-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

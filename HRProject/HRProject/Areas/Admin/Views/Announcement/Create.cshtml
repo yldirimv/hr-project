@@ -1,0 +1,49 @@
+﻿@model HRProject.Model.Entities.Announcement
+
+@{
+    ViewData["Title"] = "Yeni Duyuru";
+}
+
+<div style="max-width:600px;">
+    <div style="background:#fff;border-radius:12px;padding:24px;border:0.5px solid #e8e6f0;">
+
+        <div style="margin-bottom:24px;">
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">Yeni Duyuru Ekle</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Tüm çalışanlara görünecek bir duyuru oluşturun.</div>
+        </div>
+
+        <form method="post" action="/Admin/Announcement/Create">
+
+            <div style="margin-bottom:18px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">Başlık</label>
+                <input name="Title" placeholder="örn: Yıl Sonu Toplantısı"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;font-family:'Plus Jakarta Sans',sans-serif;" />
+            </div>
+
+            <div style="margin-bottom:18px;">
+                <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:6px;">İçerik</label>
+                <textarea name="Content" placeholder="Duyuru içeriğini yazın..." rows="5"
+                    style="width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #e0e0e0;font-size:14px;color:#1a1040;outline:none;resize:none;font-family:'Plus Jakarta Sans',sans-serif;"></textarea>
+            </div>
+
+            <div style="margin-bottom:24px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#555;cursor:pointer;">
+                    <input name="IsActive" type="checkbox" checked value="true" />
+                    Aktif olarak yayınla
+                </label>
+            </div>
+
+            <div style="display:flex;gap:10px;">
+                <button type="submit"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
+                    <i class="ti ti-check"></i> Kaydet
+                </button>
+                <a href="/Admin/Announcement/Index"
+                    style="display:flex;align-items:center;gap:6px;padding:10px 20px;background:#f5f4fc;color:#555;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+                    <i class="ti ti-arrow-left"></i> Geri
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+﻿@{
+    Layout = "/Views/Shared/_EmployeeLayout.cshtml";
+    ViewData["Title"] = "Anasayfa";
+    var emp = ViewBag.Employee as HRProject.Model.Entities.Employee;
+}
+
+<!-- Karşılama Kartı -->
+<div style="background:linear-gradient(135deg,#534AB7 0%,#7F77DD 100%);border-radius:12px;padding:24px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden;">
+    <div style="position:absolute;right:-20px;top:-20px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.06);"></div>
+    <div style="position:absolute;right:40px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>
+    <div style="position:relative;z-index:1;">
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:6px;">Hoş geldiniz</div>
+        <div style="font-size:24px;font-weight:700;margin-bottom:4px;">@(emp?.FullName ?? "Çalışan")</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">
+            @(emp?.Position?.PositionName ?? "") — @(emp?.Department?.DepartmentName ?? "")
+        </div>
+    </div>
+</div>
+
+<!-- Stat Kartları -->
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;">
+
+    <div style="background:#fff;border-radius:12px;padding:18px;border:0.5px solid #e8e6f0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:12px;color:#888;">Toplam Taleplerim</span>
+            <div style="width:36px;height:36px;border-radius:8px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;">
+                <i class="ti ti-calendar" style="font-size:18px;color:#534AB7;"></i>
+            </div>
+        </div>
+        <div style="font-size:28px;font-weight:700;color:#1a1040;">@ViewBag.TotalLeaves</div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">izin talebi</div>
+    </div>
+
+    <div style="background:#fff;border-radius:12px;padding:18px;border:0.5px solid #e8e6f0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:12px;color:#888;">Bekleyen</span>
+            <div style="width:36px;height:36px;border-radius:8px;background:#FFF3E0;display:flex;align-items:center;justify-content:center;">
+                <i class="ti ti-clock" style="font-size:18px;color:#E65100;"></i>
+            </div>
+        </div>
+        <div style="font-size:28px;font-weight:700;color:#1a1040;">@ViewBag.PendingLeaves</div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">onay bekliyor</div>
+    </div>
+
+    <div style="background:#fff;border-radius:12px;padding:18px;border:0.5px solid #e8e6f0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:12px;color:#888;">Onaylanan</span>
+            <div style="width:36px;height:36px;border-radius:8px;background:#E8F5E9;display:flex;align-items:center;justify-content:center;">
+                <i class="ti ti-check" style="font-size:18px;color:#2E7D32;"></i>
+            </div>
+        </div>
+        <div style="font-size:28px;font-weight:700;color:#1a1040;">@ViewBag.ApprovedLeaves</div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">onaylı izin</div>
+    </div>
+
+</div>
+
+<!-- Son İzin Talepleri -->
+<div style="background:#fff;border-radius:12px;padding:18px;border:0.5px solid #e8e6f0;">
+    <div style="font-size:13px;font-weight:600;color:#1a1040;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">
+        Son İzin Taleplerim
+        <a href="/Employee/LeaveRequest/Index" style="font-size:11px;color:#534AB7;text-decoration:none;font-weight:400;">Tümünü gör →</a>
+    </div>
+    <div style="font-size:13px;color:#ccc;text-align:center;padding:20px 0;">Henüz izin talebi bulunmuyor</div>
+</div>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="HRProject.Data/HRProject.Data.csproj" />
+  <Project Path="HRProject.Model/HRProject.Model.csproj" />
+  <Project Path="HRProject/HRProject.csproj" />
+</Solution>

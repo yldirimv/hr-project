@@ -1,0 +1,67 @@
+﻿@model IEnumerable<HRProject.Model.Entities.Department>
+
+@{
+    ViewData["Title"] = "Departmanlar";
+}
+
+<div style="background:#fff;border-radius:12px;padding:20px;border:0.5px solid #e8e6f0;">
+
+    <!-- Başlık ve Ekle Butonu -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+            <div style="font-size:16px;font-weight:700;color:#1a1040;">Departmanlar</div>
+            <div style="font-size:12px;color:#aaa;margin-top:2px;">Tüm departmanları buradan yönetebilirsiniz.</div>
+        </div>
+        <a href="/Admin/Department/Create"
+           style="display:flex;align-items:center;gap:6px;padding:9px 16px;background:linear-gradient(135deg,#534AB7,#7F77DD);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">
+            <i class="ti ti-plus"></i> Yeni Departman
+        </a>
+    </div>
+
+    <!-- Tablo -->
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr style="border-bottom:0.5px solid #e8e6f0;">
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">#</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Departman Adı</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Açıklama</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:right;text-transform:uppercase;letter-spacing:0.5px;">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="4" style="padding:40px;text-align:center;color:#ccc;font-size:13px;">Henüz departman eklenmedi</td>
+                </tr>
+            }
+            else
+            {
+                int i = 1;
+                foreach (var dept in Model)
+                {
+                    <tr style="border-bottom:0.5px solid #f5f4fc;transition:background 0.15s;" onmouseover="this.style.background='#faf9fe'" onmouseout="this.style.background=''"  >
+                        <td style="padding:12px;font-size:13px;color:#aaa;">@i</td>
+                        <td style="padding:12px;">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <div style="width:32px;height:32px;border-radius:8px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;">
+                                    <i class="ti ti-building" style="font-size:16px;color:#534AB7;"></i>
+                                </div>
+                                <span style="font-size:13px;font-weight:500;color:#1a1040;">@dept.DepartmentName</span>
+                            </div>
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@(dept.Explanation ?? "-")</td>
+                        <td style="padding:12px;text-align:right;">
+                            <a asp-area="Admin" asp-controller="Department" asp-action="Delete" asp-route-id="@dept.Id"
+                               onclick="showConfirm('Bu departmanı silmek istediğinize emin misiniz?', '/Admin/Department/Delete/@dept.Id'); return false;"
+                               style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#FFEBEE;color:#C62828;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;">
+                                <i class="ti ti-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            }
+        </tbody>
+    </table>
+</div>

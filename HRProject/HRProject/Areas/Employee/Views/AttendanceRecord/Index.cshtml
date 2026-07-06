@@ -1,0 +1,71 @@
+﻿@model IEnumerable<HRProject.Model.Entities.AttendanceRecord>
+
+@{
+    Layout = "/Views/Shared/_EmployeeLayout.cshtml";
+    ViewData["Title"] = "Mesai Kayıtlarım";
+}
+
+<div style="background:#fff;border-radius:12px;padding:20px;border:0.5px solid #e8e6f0;">
+    <div style="margin-bottom:20px;">
+        <div style="font-size:16px;font-weight:700;color:#1a1040;">Mesai Kayıtlarım</div>
+        <div style="font-size:12px;color:#aaa;margin-top:2px;">Günlük devam ve mesai kayıtlarınız.</div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr style="border-bottom:0.5px solid #e8e6f0;">
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Tarih</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Giriş</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Çıkış</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Toplam</th>
+                <th style="padding:10px 12px;font-size:11px;font-weight:600;color:#aaa;text-align:left;text-transform:uppercase;letter-spacing:0.5px;">Tür</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" style="padding:40px;text-align:center;color:#ccc;font-size:13px;">Henüz mesai kaydı bulunmuyor</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var record in Model)
+                {
+                    var totalHours = (record.CheckIn.HasValue && record.CheckOut.HasValue)
+                        ? (record.CheckOut.Value - record.CheckIn.Value).TotalHours.ToString("F1") + " saat"
+                        : "-";
+
+                    <tr style="border-bottom:0.5px solid #f5f4fc;" onmouseover="this.style.background='#faf9fe'" onmouseout="this.style.background=''">
+                        <td style="padding:12px;font-size:13px;font-weight:500;color:#1a1040;">@record.Date.ToString("dd.MM.yyyy")</td>
+                        <td style="padding:12px;font-size:13px;color:#888;">
+                            @(record.CheckIn.HasValue ? record.CheckIn.Value.ToString(@"hh\:mm") : "-")
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">
+                            @(record.CheckOut.HasValue ? record.CheckOut.Value.ToString(@"hh\:mm") : "-")
+                        </td>
+                        <td style="padding:12px;font-size:13px;color:#888;">@totalHours</td>
+                        <td style="padding:12px;">
+                            @if (record.Status == "Normal Mesai")
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#E8F5E9;color:#2E7D32;border-radius:20px;font-weight:500;">Normal Mesai</span>
+                            }
+                            else if (record.Status == "Fazla Mesai")
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#EEEDFE;color:#534AB7;border-radius:20px;font-weight:500;">Fazla Mesai</span>
+                            }
+                            else if (record.Status == "İzin")
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#FFF3E0;color:#E65100;border-radius:20px;font-weight:500;">İzin</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:11px;padding:3px 10px;background:#FFEBEE;color:#C62828;border-radius:20px;font-weight:500;">Devamsız</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
